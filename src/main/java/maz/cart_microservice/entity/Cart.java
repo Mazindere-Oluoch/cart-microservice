@@ -45,8 +45,9 @@ public class Cart { // entire shopping basket
                 .build());
     }
 
-    public void removeCartItem(Long cartItemId) {
-        items.removeIf(ci -> ci.getId().equals(cartItemId)); //todo revisit java collections
+    public boolean removeCartItem(Long cartItemId) {
+        return items.removeIf(ci -> ci.getId()
+                                         .equals(cartItemId)); //todo revisit java collections
     }
 }
 
