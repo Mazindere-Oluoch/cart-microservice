@@ -46,8 +46,15 @@ public class Cart { // entire shopping basket
     }
 
     public boolean removeCartItem(Long cartItemId) {
+        /*public boolean removeCartItem(Long cartItemId)
+            Predicate<CartItem> matchesId = (ci) -> Objects.equals(ci.getId(), cartItemId);
+            return items.removeIf(matchesId);
+            * - short form predicate below
+            */
+
+
         return items.removeIf(ci -> ci.getId()
-                                         .equals(cartItemId)); //todo revisit java collections
+                                         .equals(cartItemId));
     }
 }
 

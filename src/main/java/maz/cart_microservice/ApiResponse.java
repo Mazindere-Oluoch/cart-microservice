@@ -23,7 +23,9 @@ public class ApiResponse<T> {
                 .timestamp(LocalDateTime.now(ZoneId.systemDefault()))
                 .build();
 
-    }public static <T> ApiResponse<T> error (String message){
+    }
+
+    public static <T> ApiResponse<T> error (String message){
         return ApiResponse.<T>builder()
                 .success(false)
                 .message(message)
