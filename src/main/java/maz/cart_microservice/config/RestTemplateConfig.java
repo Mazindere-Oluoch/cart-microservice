@@ -7,7 +7,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestTemplate;
 
 
-@Configuration
+@Configuration // tells Spring 2 scan a class for @Bean methods at startup and ensure that any
+// beans created inside it are properly shared as (singletons.)-> only one shared instance of a bean
 public class RestTemplateConfig {
     //NB: User MS and Item MS don't need this unless they also need to call another service.
 
